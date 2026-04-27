@@ -1,0 +1,119 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700;900&family=Inter:wght@300;400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Grand Palace — Mahogany & Gold design system. All colors in HSL. */
+
+@layer base {
+  :root {
+    /* Brand surfaces */
+    --background: 150 18% 8%;            /* deep mahogany-tinged near-black */
+    --foreground: 42 30% 92%;            /* parchment */
+
+    --brand: 155 25% 14%;                /* mahogany green-brown */
+    --brand-deep: 155 30% 9%;            /* darker mahogany */
+    --brand-foreground: 42 35% 94%;
+
+    --accent-gold: 42 65% 62%;           /* brushed gold */
+    --accent-gold-bright: 46 80% 70%;    /* highlight gold */
+    --accent-gold-deep: 38 55% 45%;      /* shadow gold */
+
+    --card: 155 22% 12%;
+    --card-foreground: 42 30% 92%;
+
+    --popover: 155 22% 12%;
+    --popover-foreground: 42 30% 92%;
+
+    --primary: 42 65% 62%;
+    --primary-foreground: 155 30% 10%;
+
+    --secondary: 155 18% 18%;
+    --secondary-foreground: 42 30% 92%;
+
+    --muted: 155 14% 18%;
+    --muted-foreground: 42 12% 70%;
+
+    --accent: 42 65% 62%;
+    --accent-foreground: 155 30% 10%;
+
+    --destructive: 0 70% 50%;
+    --destructive-foreground: 42 30% 96%;
+
+    --border: 42 25% 25% / 0.4;
+    --input: 155 18% 20%;
+    --ring: 42 65% 62%;
+
+    --radius: 0.625rem;
+
+    /* Gradients */
+    --gradient-gold: linear-gradient(135deg, hsl(46 80% 70%), hsl(42 65% 55%) 50%, hsl(38 55% 40%));
+    --gradient-mahogany: linear-gradient(180deg, hsl(155 30% 9%), hsl(155 25% 14%));
+    --gradient-radial-glow: radial-gradient(circle at top, hsl(42 65% 62% / 0.18), transparent 60%);
+
+    /* Shadows */
+    --shadow-gold: 0 20px 50px -15px hsl(42 65% 55% / 0.45);
+    --shadow-elevated: 0 30px 60px -20px hsl(155 50% 4% / 0.7);
+    --shadow-inner-gold: inset 0 1px 0 hsl(46 80% 75% / 0.4);
+
+    /* Motion */
+    --transition-smooth: cubic-bezier(0.22, 1, 0.36, 1);
+  }
+}
+
+@layer base {
+  * {
+    border-color: hsl(var(--border));
+  }
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    background-image: var(--gradient-radial-glow);
+    background-attachment: fixed;
+  }
+  h1, h2, h3, h4 {
+    @apply font-display tracking-tight;
+  }
+  ::selection {
+    background: hsl(var(--accent-gold) / 0.3);
+    color: hsl(var(--foreground));
+  }
+}
+
+@layer components {
+  .text-gold-gradient {
+    background: var(--gradient-gold);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .border-gold-soft {
+    border: 1px solid hsl(var(--accent-gold) / 0.25);
+  }
+  .ring-gold-glow {
+    box-shadow: 0 0 0 1px hsl(var(--accent-gold) / 0.3), var(--shadow-gold);
+  }
+  .ornament-divider {
+    background-image: linear-gradient(90deg, transparent, hsl(var(--accent-gold) / 0.6), transparent);
+    height: 1px;
+  }
+}
+
+@layer utilities {
+  .animate-fade-in-up {
+    animation: fadeInUp 0.8s var(--transition-smooth) both;
+  }
+  .animate-shimmer {
+    background-size: 200% 100%;
+    animation: shimmer 3s linear infinite;
+  }
+}
+
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(24px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes shimmer {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
